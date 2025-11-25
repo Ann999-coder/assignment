@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Register</title>
+</head>
+<body>
+
+<h2>User Registration</h2>
+
+<form action="/register" method="post" th:object="${registrationForm}">
+
+    <div>
+        <label>Email:</label>
+        <input type="text" name="email" />
+        <span style="color:red">
+            <!-- Display field error (if exists) -->
+            <th:block th:if="${#fields.hasErrors('email')}"
+                      th:errors="*{email}"></th:block>
+        </span>
+    </div>
+
+    <br/>
+
+    <div>
+        <label>Password:</label>
+        <input type="password" name="password" />
+        <span style="color:red">
+            <th:block th:if="${#fields.hasErrors('password')}"
+                      th:errors="*{password}"></th:block>
+        </span>
+    </div>
+
+    <br/>
+
+    <div>
+        <label>Confirm Password:</label>
+        <input type="password" name="confirmPassword" />
+        <span style="color:red">
+            <!-- Shows global error (password mismatch) -->
+            <th:block th:if="${#fields.hasGlobalErrors()}"
+                      th:each="err : ${#fields.globalErrors()}"
+                      th:text="${err}"></th:block>
+        </span>
+    </div>
+
+    <br/>
+
+    <button type="submit">Register</button>
+</form>
+
+</body>
+</html>
