@@ -1,31 +1,51 @@
-# Registration Form Validation with Spring Boot
+# Registration Validation Spring Boot Project
 
-## Project Overview
-This is a Spring Boot project demonstrating **DTO validation**, **custom validation annotations**, and **structured error handling**.
+## Overview
+A Spring Boot application demonstrating:
+- DTO-based validation
+- Custom global validation annotation (`@PasswordMatches`)
+- Exception handling with structured JSON errors
+- MVC and REST endpoints
+- Unit tests using MockMvc and JUnit 5
 
-The project includes:
-- `RegistrationForm` DTO with validation annotations
-- Custom `@PasswordMatches` annotation for password confirmation
-- `ValidationExceptionHandler` to handle validation errors in REST APIs
-- Example MVC and REST controllers
+## Technologies
+- Java 25
+- Spring Boot 4.0.0
+- Maven
 
----
+## Endpoints
+### REST API
+- `POST /api/register`  
+  Accepts JSON payload:
+  ```json
+  {
+    "email": "test@example.com",
+    "password": "password123",
+    "confirmPassword": "password123"
+  }
+Response for valid data:
 
-## Project Structure
-Example JSON Request
-{
-  "email": "test@example.com",
-  "password": "password123",
-  "confirmPassword": "password123"
-}
-Example JSON ERROR Response
+"Registered OK"
+
+
+Response for invalid data:
+
 {
   "message": "Validation failed",
   "fieldErrors": [
-    { "field": "email", "message": "Must be a valid email" }
+    {"field": "email", "message": "Must be a valid email"}
   ],
   "globalErrors": [
-    { "message": "Passwords do not match" }
+    {"message": "Passwords do not match"}
   ]
 }
+### Testing With Postman
+The REST API endpoint `/api/register` was tested using Postman. 
+Various JSON payloads were submitted to verify:
+- Email validation
+- Password length validation
+- Custom global validation (`@PasswordMatches`)
+- Error response format from the global exception handler
+
+Requests were sent as JSON with the header `Content-Type: application/json`.
 
